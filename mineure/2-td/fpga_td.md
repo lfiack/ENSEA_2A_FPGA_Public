@@ -8,7 +8,7 @@
 
 En TD et en TP, vous utiliserez le logiciel Modelsim pour simuler vos composants VHDL.
 
-> Modelsim n'est pas disponible sur Mac. Vous pouvez vous rabattre sur l'outil libre et opensource ```ghdl```. 
+> Modelsim n'est pas disponible sur Mac. Vous pouvez vous rabattre sur l'outil libre et open source ```ghdl```. 
 > Un tuto sera fourni un jour, en attendant débrouillez-vous.
 
 La dernière version disponible sans licence est ```20.1.1``` disponible à cette adresse : 
@@ -16,7 +16,7 @@ La dernière version disponible sans licence est ```20.1.1``` disponible à cett
 [Modelsim version 20.1.1](https://www.intel.com/content/www/us/en/software-kit/750666/modelsim-intel-fpgas-standard-edition-software-version-20-1-1.html)
 
 L’éditeur de Modelsim (ainsi que celui de Quartus Prime, que nous utiliserons en TP) est nul. 
-Vous pouvez installer autre chose, comme VSCode. Dans ce cas, installez aussi une extension pour le vhdl.
+Vous pouvez installer autre chose, comme VSCode. Dans ce cas, installez aussi une extension pour le VHDL.
 
 Installer sur Ubuntu : 
 ```bash
@@ -48,9 +48,9 @@ Plus d'info ici : https://gist.github.com/robodhruv/e2c0945cc78006b00d4206846bdb
 
 > Pas d’espaces, pas d’accents, sur un disque dur (pas dans un Drive, pas sur une clé USB/disque dur externe)
 
-2. Lancer un éditeur comme VSCode
+2. Lancez un éditeur comme VSCode
 3. Créez un fichier ```composant_nul.vhd```
-4. Copiez le code suivant (Pensez à votre prof : respectez l’indentation!)
+4. Copiez le code suivant (Pensez à votre prof : respectez l’indentation !)
 
 ```vhdl
 library ieee;
@@ -160,7 +160,7 @@ run -all
 ### Encodeur/Décodeur
 
 Pour concevoir des circuits numériques, vous aurez souvent besoin de convertir des signaux d'une représentation à une autre.
-Les circuits responsables de ces conversions sont appelés _encodeurs_ ou _décodeurs_, ou plus simplements _codeurs_.
+Les circuits responsables de ces conversions sont appelés _encodeurs_ ou _décodeurs_, ou plus simplement _codeurs_.
 
 #### Décodeur 2 vers 4
 
@@ -231,7 +231,7 @@ Le multiplexeur est un autre circuit de base **très** utilisé. Les multiplexeu
 
 ### ALU
 
-L'ALU (Arithmetic and Logic Unit) est un composant que l'on retrouve dans la quasi totalité des microprocesseurs.
+L'ALU (Arithmetic and Logic Unit) est un composant que l'on retrouve dans la quasi-totalité des microprocesseurs.
 C'est un composant qui permet de réaliser une opération au choix sur deux opérandes.
 
 Dans cet exercice, votre ALU permettra d'effectuer 8 opérations :
@@ -242,10 +242,10 @@ Dans cet exercice, votre ALU permettra d'effectuer 8 opérations :
 * OU logique
 * ET logique
 * OU-EXCLUSIF
-* NON logique (sur une seule opérande)
+* NON logique (sur un seul opérande)
 
 1. Combien de bits de sélection sont nécessaires ?
-2. Proposez un schéma (sur papier!)
+2. Proposez un schéma (sur papier !)
 3. Écrivez le code VHDL de l'ALU
 
 > Vous utiliserez des signaux de type ```signed```
@@ -258,10 +258,10 @@ Dans cet exercice, votre ALU permettra d'effectuer 8 opérations :
 
 ### La bascule D
 
-1. Décrire en quelques mots le fonctionnement d'une bascule D.
+1. Décrivez en quelques mots le fonctionnement d'une bascule D.
 2. Créez un nouveau fichier ```dff.vhd```.
 3. Dans ce fichier, écrivez le code VHDL d'une bascule D simple.
-4. Écrivez son _test bench_ et simulez là.
+4. Écrivez son _test bench_ et simulez-la.
 5. Ajoutez un signal de reset. Simulez.
 6. Ajoutez un signal d'enable. Simulez.
 
@@ -271,14 +271,14 @@ Dans cet exercice, votre ALU permettra d'effectuer 8 opérations :
 2. Complétez le chronogramme suivant :
 ![alt text](figures/fifo1.png)
 3. Créez un fichier ```fifo.vhd```.
-4. Quels seront les signaux a mettre dans la _liste de sensiblité_ ?
-5. Écrivez le code d'un registre série vers série dont la profondeur est configurables à l'aide de ```generic```.
+4. Quels seront les signaux à mettre dans la _liste de sensibilité_ ?
+5. Écrivez le code d'un registre série vers série dont la profondeur est configurable à l'aide de ```generic```.
 
-> À partir de cette question je ne le demanderais plus, mais tout circuit séquentiel doit avoir un signal de reset.
+> À partir de cette question je ne le demanderai plus, mais tout circuit séquentiel doit avoir un signal de reset.
 
 > Vous ajouterez également un signal d'enable.
 
-6. Écrivez son _test bench_ et simulez le.
+6. Écrivez son _test bench_ et simulez-le.
 
 ### Compteurs
 
@@ -287,9 +287,9 @@ Dans cet exercice, votre ALU permettra d'effectuer 8 opérations :
 3. Créez un fichier ```counter.vhd```.
 4. Écrivez le code d'un compteur générique.
 
-> On oublie pas pas le reset et l'enable
+> On n'oublie pas le reset et l'enable
 
-5. Écrivez son _test bench_ et simulez le.
+5. Écrivez son _test bench_ et simulez-le.
 
 ### FSM
 
@@ -367,11 +367,11 @@ begin
 end architecture rtl;
 ```
 
-1. Pourquoi ```r_state``` est initialisé et pas ```s_next_state``` ?
-2. Justifiez les signaux présents dans la liste de sensiblité des différents ```process```.
-3. Tracer le schéma d'architecture du composant.
+1. Pourquoi ```r_state``` est-il initialisé et pas ```s_next_state``` ?
+2. Justifiez les signaux présents dans la liste de sensibilité des différents ```process```.
+3. Tracez le schéma d'architecture du composant.
 4. Identifiez les parties du code en lien avec le schéma tracé.
-5. Tracer le graphe d'état du séquenceur.
+5. Tracez le graphe d'états du séquenceur.
 6. Complétez le graphe d'états suivant.
 
 ![alt text](figures/fsm1.png)
@@ -389,7 +389,7 @@ Il doit donc disposer d'un certain nombre de paramètres ```generic``` :
 * La résolution ```h_res``` et ```v_res```,
 * Les timings spécifiques requis par le ```ADV7513```.
 
-Voici leur valeurs pour une résolution de 480p (720x480) :
+Voici leurs valeurs pour une résolution de 480p (720x480) :
 
 | param  | value |
 |:------:|:-----:|
@@ -407,7 +407,7 @@ Voici leur valeurs pour une résolution de 480p (720x480) :
 
 > Les paramètres peuvent être de type ```positive```
 
-Concernant les signaux d'entrée/sorties, ils sont de trois types :
+Concernant les signaux d'entrée/sortie, ils sont de trois types :
 * Horloge et reset :
     * i_clk
     * i_rst_n
@@ -433,10 +433,10 @@ Concernant les signaux d'entrée/sorties, ils sont de trois types :
     * h_total : h_end + h_bp
 2. Que représentent chacune de ces constantes ?
 3. Créez deux registres internes :
-    * r_h_count : pour compter la _totalité_ des pixels (actifs et non-actifs)
+    * r_h_count : pour compter la _totalité_ des pixels (actifs et non actifs)
     * r_h_active : indique si les pixels sont actifs ou non.
 4. Créez un process sensible aux signaux d'horloge et de reset.
-5. Lors d'un reset, initialisez le signaux suivants :
+5. Lors d'un reset, initialisez les signaux suivants :
     * r_h_count à 0,
     * o_hdmi_hs à '1',
     * r_h_active à '0',
@@ -460,7 +460,7 @@ Le reste du process sera consacré à l'écriture de trois registres :
 
 9. Écrivez un testbench et simulez dans Modelsim.
 
-Le signaux ```o_hdmi_hs``` et ```r_h_active``` devraient ressembler à ça :
+Les signaux ```o_hdmi_hs``` et ```r_h_active``` devraient ressembler à ça :
 
 ![alt text](figures/sim_o_hdmi_hs.png)
 ![alt text](figures/sim_r_h_active.png)
@@ -477,13 +477,13 @@ La structure responsable de la synchronisation verticale est très proche de la 
     * ```r_v_count```
     * ```r_v_active```
 3. Créez un process sensible aux signaux d'horloge et de reset.
-4. Écrivez les initialisation du reset.
+4. Écrivez les initialisations du reset.
 5. Écrivez le code du compteur de 0 à ```v_total```.
 6. Écrivez le code du signal de sortie ```o_hdmi_vs```.
 7. Écrivez le code du registre ```r_h_active```.
 8. Faites évoluer votre testbench et simulez dans Modelsim.
 
-Le signaux ```r_v_count```, ```o_hdmi_vs``` et ```r_v_active``` devraient ressembler à ça :
+Les signaux ```r_v_count```, ```o_hdmi_vs``` et ```r_v_active``` devraient ressembler à ça :
 
 ![alt text](figures/sim_r_v_count.png)
 ![alt text](figures/sim_o_hdmi_vs.png)
@@ -493,7 +493,7 @@ Le signaux ```r_v_count```, ```o_hdmi_vs``` et ```r_v_active``` devraient ressem
 
 Cette partie est plus simple, vous allez décrire le registre de sortie ```o_hdmi_de```.
 
-1. Créez un nouveau process sensible sur l'horloge et le reset.
+1. Créez un nouveau process sensible à l'horloge et au reset.
 2. En cas de reset, la sortie ```o_hdmi_de``` prend la valeur '0'.
 3. En cas de front montant : ```o_hdmi_de <= r_v_active and r_h_active;```
 
@@ -501,7 +501,7 @@ Cette partie est plus simple, vous allez décrire le registre de sortie ```o_hdm
 
 1. Écrivez le code permettant de générer le signal ```o_pixel_en```
 
-> Il doit valoir '1' r_v_active et r_h_active sont à '1'
+> Il doit valoir '1' lorsque r_v_active et r_h_active sont à '1'
 
 2. Écrivez le code permettant de générer les signaux ```o_x_counter```, ```o_y_counter```.
 
@@ -512,4 +512,4 @@ Cette partie est plus simple, vous allez décrire le registre de sortie ```o_hdm
 > Ce signal évolue de 0 à (h_res * v_res) - 1 lorsque les pixels sont actifs. Ici, le pixel 0 est le premier pixel de la première ligne, 720 pour le premier pixel de la deuxième ligne, 1440 pour la troisième, etc.
 
 ### Analyse
-1. Tracer le schéma d'architecture du système complet
+1. Tracez le schéma d'architecture du système complet

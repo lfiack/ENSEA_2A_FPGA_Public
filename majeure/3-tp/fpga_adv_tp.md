@@ -4,12 +4,12 @@
 
 ### Organisation
 
-Un projet utilisant un soft-processeur peut vite devenir très complexe. Il est important de conserver une hierarchie claire.
+Un projet utilisant un soft-processeur peut vite devenir très complexe. Il est important de conserver une hiérarchie claire.
 
-1. Créez un dossier pour ce TP (eg. ```tp_nios_v```).
+1. Créez un dossier pour ce TP (par exemple ```tp_nios_v```).
 
 2. Dans ce dossier, créez les sous-dossiers suivants :
-    * ```rtl``` : Contiens les codes VHDL et Verilog,
+    * ```rtl``` : Contient les codes VHDL et Verilog,
     * ```synt``` : Le projet Quartus pour la synthèse,
     * ```sim``` : Les fichiers de simulation Modelsim,
     * ```sopc``` : La configuration du soft-processeur,
@@ -99,9 +99,9 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to o_led[9]
 
 > Tools > Platform Designer
 
-Cet outil vous permet de construire votre propre micro-contrôleur (wouhou !)
+Cet outil vous permet de construire votre propre microcontrôleur (wouhou !)
 
-2. Sauvegardez dans le dossier ```sopc```. Appelez le ```nios.qsys```
+2. Sauvegardez dans le dossier ```sopc```. Appelez-le ```nios.qsys```
 
 3. La clock est déjà présente, ajoutez le processeur
 
@@ -113,7 +113,7 @@ Cet outil vous permet de construire votre propre micro-contrôleur (wouhou !)
 
 > Basic Functions > On Chip Memory > On-Chip Memory (RAM or ROM) Intel FPGA IP
 
-6. Ajoutez le module jtag uart.
+6. Ajoutez le module JTAG UART.
 
 > Interface Protocols > Serial > JTAG UART Intel FPGA IP
 
@@ -125,11 +125,11 @@ Cet outil vous permet de construire votre propre micro-contrôleur (wouhou !)
 
 ![pio](figures/pio.png)
 
-9. Connectez l'horloge à tous les composants comme sur la figures suivante :
+9. Connectez l'horloge à tous les composants comme sur la figure suivante :
 
 ![clock](figures/clock.png)
 
-10. Connectez le signal ```clk_reset``` et ```dbg_reset_out``` selon la figure suivante :
+10. Connectez les signaux ```clk_reset``` et ```dbg_reset_out``` selon la figure suivante :
 
 ![reset](figures/reset.png)
 
@@ -141,7 +141,7 @@ Cet outil vous permet de construire votre propre micro-contrôleur (wouhou !)
 
 ![data_manager](figures/data_manager.png)
 
-13. Connecter le signal `irq` du JTAG UART au signal `platform_irq_rx` du processeur.
+13. Connectez le signal `irq` du JTAG UART au signal `platform_irq_rx` du processeur.
 
 ![irq](figures/irq.png)
 
@@ -160,7 +160,7 @@ Cet outil vous permet de construire votre propre micro-contrôleur (wouhou !)
 
 17. Générez le code HDL et fermez Platform Designer.
 
-> Cliquez sur Generate HDL. Choisissez VHDL au lieu de Verilog. Laisser le reste des paramètres par défault.
+> Cliquez sur Generate HDL. Choisissez VHDL au lieu de Verilog. Laissez le reste des paramètres par défaut.
 
 ### De retour dans Quartus
 
@@ -184,9 +184,9 @@ nios0 : entity nios.nios
     );
 ```
 
-> Les noms des signaux peuvent être copié-collés depuis le fichier ```sopc/nios/nios_inst.vhd```
+> Les noms des signaux peuvent être copiés-collés depuis le fichier ```sopc/nios/nios_inst.vhd```
 
-4. Compilez le projet, programmez la carte, comme d'habitude. Si vous ne trouver pas le fichier pour flasher votre FPGA, il est possible qu'il manque des fichiers de licence, veuillez suivre [le tutoriel](https://github.com/lfiack/ENSEA_2A_FPGA_Public/blob/main/majeure/3-tp/get_licence.md) pour créer et importer votre licence.
+4. Compilez le projet, programmez la carte, comme d'habitude. Si vous ne trouvez pas le fichier pour flasher votre FPGA, il est possible qu'il manque des fichiers de licence, veuillez suivre [le tutoriel](https://github.com/lfiack/ENSEA_2A_FPGA_Public/blob/main/majeure/3-tp/get_licence.md) pour créer et importer votre licence.
 
 ### Création du projet soft
 
@@ -194,9 +194,9 @@ nios0 : entity nios.nios
 
 2. Dans ce dossier ```app```, créez un fichier ```main.c```
 
-3. Lancez l'outil ```niosv-shell```. C'est un terminal pas très sympatique.
+3. Lancez l'outil ```niosv-shell```. C'est un terminal pas très sympathique.
 
-4. À l'aide de la commande ```cd```, déplacez vous jusqu'à votre dossier de travail (```tp_nios_v```).
+4. À l'aide de la commande ```cd```, déplacez-vous jusqu'à votre dossier de travail (```tp_nios_v```).
 
 5. Créez la bsp : 
 
@@ -206,7 +206,7 @@ nios0 : entity nios.nios
 
 > niosv-app -a=soft/app/ -b=soft/bsp/ -s=soft/app/main.c
 
-7. Lancer l'IDE depuis le terminal ```niosv-shell```:
+7. Lancez l'IDE depuis le terminal ```niosv-shell``` :
 
 > RiscFree
 
@@ -265,7 +265,7 @@ Enfin, cliquez sur ```Run```.
 
 ![stop](figures/stop.png)
 
-5. Dans le terminal, connectez vous au soft-processeur 
+5. Dans le terminal, connectez-vous au soft-processeur 
 
 > juart-terminal
 
@@ -304,21 +304,21 @@ N'oubliez pas les includes :
 Dans un vrai écran magique, on n'efface pas l'écran en appuyant sur un bouton, mais en retournant l'écran.
 La carte utilisée en TP dispose d'un accéléromètre. Vous allez l'utiliser comme signal pour effacer l'écran.
 
-L'accéléromètre utilisé est l'ADXL345 d'Analog Device dont la documentation est disponible ici : [adxl345.pdf](https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf).
+L'accéléromètre utilisé est l'ADXL345 d'Analog Devices dont la documentation est disponible ici : [adxl345.pdf](https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf).
 
 ### Le niveau à bulles
 
 Vous allez commencer par quelque chose de plus simple. Quand on a un marteau, tous les problèmes ressemblent à des clous. 
-Et quand on a un accéléromètre et des LED, on fait un niveau à bulle. Ça peut être pratique pour monter une étagère.
+Et quand on a un accéléromètre et des LED, on fait un niveau à bulles. Ça peut être pratique pour monter une étagère.
 
 Pour cette partie, vous pouvez simplement partir du TP chenillard. 
 L'objectif de ce projet est d'afficher l'angle de la carte sur les LED à la manière d'un niveau à bulles.
 
-Les étapes suivantes sont la pour vous aider à vous organiser. Pensez à consulter l'[Annexe](#annexe), en particulier les parties concernant le [Contrôleur I2C](#contrôleur-i2c) et l'[Accéléromètre ADXL345](#accéléromètre-adxl345).
+Les étapes suivantes sont là pour vous aider à vous organiser. Pensez à consulter l'[Annexe](#annexe), en particulier les parties concernant le [Contrôleur I2C](#contrôleur-i2c) et l'[Accéléromètre ADXL345](#accéléromètre-adxl345).
 
 1. Éditez le soft-processeur pour ajouter un contrôleur I2C.
-2. Modifiez le VHDL en conséquent.
-3. Supprimer le dossier ```bsp``` ainsi que tous les fichiers (sauf ```main.c```) dans le dossier ```app```.
+2. Modifiez le VHDL en conséquence.
+3. Supprimez le dossier ```bsp``` ainsi que tous les fichiers (sauf ```main.c```) dans le dossier ```app```.
 4. Recréez la bsp et l'app, importez-les dans RiscFree.
     * Le chenillard devrait toujours être fonctionnel !
 5. Écrivez le code permettant de représenter l'angle de la carte sur les LED à la manière d'un niveau à bulles.
@@ -326,7 +326,7 @@ Les étapes suivantes sont la pour vous aider à vous organiser. Pensez à consu
 ### Le retour de l'écran magique
 
 1. Intégrez le projet de l'écran magique de mineure à votre projet.
-2. Ajoutez un PIO à votre soft-processeur. Il servira comme signal d'effacement de l'écran magique.
+2. Ajoutez un PIO à votre soft-processeur. Il servira de signal d'effacement de l'écran magique.
 3. N'oubliez pas de supprimer et de recréer la bsp et l'app.
 4. Écrivez le code permettant d'effacer l'écran lorsque la carte est retournée, comme sur un vrai écran magique.
 

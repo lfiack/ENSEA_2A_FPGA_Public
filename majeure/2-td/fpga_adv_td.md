@@ -13,7 +13,7 @@ Il n'est pas nécessaire de créer un projet ```Quartus``` pour lancer ```Platfo
 
 > Tools > Platform Designer
 
-3. Sauvegardez. Appelez le ```tuto_nios_sim.qsys```
+3. Sauvegardez. Appelez-le ```tuto_nios_sim.qsys```
 
 4. Ajoutez le processeur
 
@@ -29,7 +29,7 @@ Dans ```Memory initialization```, sélectionnez ```Enable non-default initializa
 
 ![onchip_file](figures/onchip_file.png)
 
-7. Ajoutez le module jtag uart.
+7. Ajoutez le module JTAG UART.
 
 > Interface Protocols > JTAG UART Intel FPGA IP
 
@@ -41,11 +41,11 @@ Dans ```Memory initialization```, sélectionnez ```Enable non-default initializa
 
 ![pio](figures/pio.png)
 
-10. Connectez l'horloge à tous les composants comme sur la figures suivante :
+10. Connectez l'horloge à tous les composants comme sur la figure suivante :
 
 ![clock](figures/clock.png)
 
-11. Connectez le signal ```clk_reset``` et ```dbg_reset_out``` selon la figure suivante :
+11. Connectez les signaux ```clk_reset``` et ```dbg_reset_out``` selon la figure suivante :
 
 ![reset](figures/reset.png)
 
@@ -72,7 +72,7 @@ Dans ```Memory initialization```, sélectionnez ```Enable non-default initializa
 
 17. Générez le code HDL et fermez Platform Designer.
 
-> Cliquez sur Generate HDL. Dans ```Synthesis```, gardez ```Verilog```, Dans ```Simulation```, choisissez ```Verilog``` également. 
+> Cliquez sur Generate HDL. Dans ```Synthesis```, gardez ```Verilog```, dans ```Simulation```, choisissez ```Verilog``` également. 
 
 ![generate_hdl](figures/generate_hdl.png)
 
@@ -88,9 +88,9 @@ Dans ```Memory initialization```, sélectionnez ```Enable non-default initializa
 
 2. Dans ce dossier ```app```, créez un fichier ```main.c```, vide pour l'instant.
 
-3. Lancez l'outil ```niosv-shell```. C'est un terminal pas très sympatique.
+3. Lancez l'outil ```niosv-shell```. C'est un terminal pas très sympathique.
 
-4. À l'aide de la commande ```cd```, déplacez vous jusqu'à votre dossier de travail (```tuto_nios_sim```).
+4. À l'aide de la commande ```cd```, déplacez-vous jusqu'à votre dossier de travail (```tuto_nios_sim```).
 
 5. Créez la bsp : 
 
@@ -100,7 +100,7 @@ Dans ```Memory initialization```, sélectionnez ```Enable non-default initializa
 
 > niosv-app -a=soft/app/ -b=soft/bsp/ -s=soft/app/main.c --elf-name=main.elf
 
-7. Lancer l'IDE depuis le terminal ```niosv-shell``` :
+7. Lancez l'IDE depuis le terminal ```niosv-shell``` :
 
 > RiscFree
 
@@ -159,13 +159,13 @@ int main() {
 
 > run 4ms 
 
-(1er résultat en 1minute, total en ~2minutes)
+(1er résultat en 1 minute, total en ~2 minutes)
 
 3. En cas de modification du code C, recompilez dans ```RiscFree```, puis ré-entrez la commande suivante (dans ```niosv-shell```) : 
 
 > elf2hex soft/app/build/Default/main.elf -b 0x0 -w 32 -e 0x1ffff tuto_nios_sim/testbench/mentor/main.hex
 
-Puis dans modelsim :
+Puis dans Modelsim :
 
 > restart -f
 
@@ -181,7 +181,7 @@ Puis dans modelsim :
 
 2. Sauvegardez. Nommez le fichier ```pio_sim.qsys```
 
-3. Supprimer ```clk_0```
+3. Supprimez ```clk_0```
 
 4. Ajoutez un module PIO
 
@@ -211,7 +211,7 @@ Puis dans modelsim :
 
 ![td1_add_sigs](figures/td1_add_sigs.png)
 
-11. Simulez sur une durée de 2 micro secondes :
+11. Simulez sur une durée de 2 microsecondes :
 
 > run 2us
 
@@ -221,19 +221,19 @@ Puis dans modelsim :
     3. Quels signaux ne sont pas générés par le testbench mais devraient l'être ?
     4. Au bout de combien de temps le signal _reset_ passe-t-il à 1 ?
 
-13. Ouvrir le fichier ```pio_sim_tb.vhd``` dans le dossier ```pio_sim/testbench/pio_sim_tb/simulation/```
+13. Ouvrez le fichier ```pio_sim_tb.vhd``` dans le dossier ```pio_sim/testbench/pio_sim_tb/simulation/```
 
-14. Créez les signaux manquants, connectez les au composant simulé, et initialisez-les à zéro dans un process. 
+14. Créez les signaux manquants, connectez-les au composant simulé, et initialisez-les à zéro dans un process. 
 
 > N'oubliez pas d'ajouter l'instruction ```wait``` à la fin de votre process.
 
-15. Testez dans modelsim : ```com```, puis ```restart -f```, et enfin ```run 2us```.
+15. Testez dans Modelsim : ```com```, puis ```restart -f```, et enfin ```run 2us```.
 
 16. Que doivent valoir les signaux ```pio_0_s1_write_n``` et ```pio_0_s1_chipselect``` pour réaliser une écriture ? Une lecture ?
 
 17. Combien y a-t-il de registres dans ce composant ? 
-    1. Quels sont leur rôles ? Voir la documentation : [ug-683130-852098.pdf](ug-683130-852098.pdf)
-    2. Sont ils tous pertinents dans cet exemple ?
+    1. Quels sont leurs rôles ? Voir la documentation : [ug-683130-852098.pdf](ug-683130-852098.pdf)
+    2. Sont-ils tous pertinents dans cet exemple ?
 
 18. Écrivez le code permettant d'envoyer les valeurs ```x"12345678"``` puis ```x"90ABCDEF"``` sur le PIO, puis faites une lecture.
 
@@ -243,7 +243,7 @@ Puis dans modelsim :
 
 2. Dans ```Platform Designer``` sauvegardez (```File > Save as```) dans un autre dossier. Nommez-le ```pio_sim_irq.qsys```.
 
-3. Modifiez le PIO selon la figures suivante :
+3. Modifiez le PIO selon la figure suivante :
 
 ![td1_pio_irq](figures/td1_pio_irq.png)
 
@@ -251,7 +251,7 @@ Puis dans modelsim :
 
 5. Générez le HDL et le Testbench
 
-6. Modifiez le testbench de telle manière à ce que :
+6. Modifiez le testbench de telle manière que :
     1. Les 16 bits de poids faible soient des sorties. Testez le mode _individual bit setting/clearing_.
     2. Les 8 bits suivants soient des entrées permettant de générer des interruptions. Testez. 
     3. Les 8 bits de poids fort soient des entrées ne générant pas d'interruption. Testez également.
@@ -259,7 +259,7 @@ Puis dans modelsim :
 
 ## Séance 2 : Créer un périphérique
 
-> Écrire, simuler et intégrer à platform designer un générateur de PWM
+> Écrire, simuler et intégrer à Platform Designer un générateur de PWM
 
 Dans ce TD, vous allez concevoir votre propre périphérique, un générateur de PWM dont on pourra configurer la fréquence et le rapport cyclique.
 
@@ -269,16 +269,16 @@ La partie plus compliquée de ce TD consiste à exposer les registres permettant
 Ces registres seront au nombre de 4 :
 * ```CONFIG``` contient un bit ```ENABLE``` permettant de démarrer ou non le compteur.
 * ```COUNTER``` contient la valeur du compteur. Elle peut être écrite, et évolue lorsque ```ENABLE``` est à '1'.
-* ```MAX``` est la valeur maximale du compteur. Quand cette valeur est atteinte par ```COUNTER```, le compteur repars à zéro.
+* ```MAX``` est la valeur maximale du compteur. Quand cette valeur est atteinte par ```COUNTER```, le compteur repart à zéro.
 * ```DUTY``` contient la valeur de seuil, le rapport cyclique.
 
-Dans un premier temps vous travaillerez uniquement en VHDL, avec VSCode (ou autre) et ```Modelsim```, et sans ```Plateform Designer```.
+Dans un premier temps vous travaillerez uniquement en VHDL, avec VSCode (ou autre) et ```Modelsim```, et sans ```Platform Designer```.
 
 1. Créez un dossier ```avalon_pwm```. Dans ce dossier créez deux sous-dossiers ```rtl``` et ```sim```. Dans le dossier ```rtl```, créez un fichier ```avalon_pwm.vhd``` et son testbench ```avalon_pwm_tb.vhd```
 2. En vous basant sur votre analyse du ```PIO``` dans le TD précédent, définissez la liste des signaux nécessaires.
 3. Tracez le schéma du circuit permettant de stocker les valeurs dans les quatre registres, et de les restituer en sortie.
 4. Écrivez le code correspondant.
-5. Écrivez le testbench permettant de tester ces écritures et reléctures.
+5. Écrivez le testbench permettant de tester ces écritures et relectures.
 6. Dans le dossier ```sim```, écrivez le fichier ```.do``` permettant de simuler votre composant, puis simulez-le.
 7. Tracez le schéma du circuit permettant de générer la PWM.
 8. Ajoutez ce code à votre composant.
@@ -288,33 +288,32 @@ Dans un premier temps vous travaillerez uniquement en VHDL, avec VSCode (ou autr
 
 ### Démarrage
 
-1. Téléchargez le ficher suivant : [nios_td3.zip](nios_td3.zip). Dézippez-le.
-    1. L'un des fichiers contient en dur le chemin de l'installation de Quartus (ne faites jamais ça!)
+1. Téléchargez le fichier suivant : [nios_td3.zip](nios_td3.zip). Dézippez-le.
+    1. L'un des fichiers contient en dur le chemin de l'installation de Quartus (ne faites jamais ça !)
     2. Votre installation de Quartus n'est probablement pas au même endroit que la mienne, il faudra donc la mettre à jour.
     3. Ouvrez le fichier nios_td3/testbench/mentor/msim_setup.tcl
     4. À la ligne 116 : ```set QUARTUS_INSTALL_DIR "/opt/intelFPGA/24.1/quartus/"```
     5. Remplacez ```"/opt/intelFPGA/24.1/quartus/"``` par le chemin d'installation de Quartus sur votre ordi.
     6. Sous Windows, c'est probablement quelque chose du type ```"C:/intelFPGA_lite/24.1std/quartus"```
 
-2. Lancez l'outil ```niosv-shell```. C'est un terminal pas très sympatique.
-3. Dans cet outil peu commode, déplacez-vous (à l'aide de la commande ```cd```) jusqu'au dossier ```nios_td3```.
-lancez la commande RiscFree.
-4. Une fenêtre apparaît pour vous demander de choisir un dossier pour votre _Workspace_. Choisissez le dossier ```soft``` dans le dossier ```nios_td3``` fraichement dézippé.
+2. Lancez l'outil ```niosv-shell```. C'est un terminal pas très sympathique.
+3. Dans cet outil peu commode, déplacez-vous (à l'aide de la commande ```cd```) jusqu'au dossier ```nios_td3```. Lancez la commande RiscFree.
+4. Une fenêtre apparaît pour vous demander de choisir un dossier pour votre _Workspace_. Choisissez le dossier ```soft``` dans le dossier ```nios_td3``` fraîchement dézippé.
 5. Importez la ```bsp```
 
 > File > Import Nios V CMake project...
 
-Choissez le dossier ```bsp``` dans le dossier ```soft```
+Choisissez le dossier ```bsp``` dans le dossier ```soft```
 
 6. Importez l'```app```
 
 > File > Import Nios V CMake project...
 
-Choissez le dossier ```app``` dans le dossier ```soft```
+Choisissez le dossier ```app``` dans le dossier ```soft```
 
 7. Ouvrez le fichier ```main.c``` dans ```app```. Écrivez un simple _Hello, World_. Compilez.
 
-8. Dans la console ```niosv-shell```, tappez la commande suivante :
+8. Dans la console ```niosv-shell```, tapez la commande suivante :
 
 > elf2hex soft/app/build/Default/main.elf -b 0x0 -w 32 -e 0x1ffff nios_td3/testbench/mentor/main.hex
 
@@ -356,7 +355,7 @@ Vous allez plutôt utiliser le périphérique ```pio``` pour passer un bit à 1.
 
 5. Compilez.
 
-6. Depuis la console ```niosv-shell```, regénérez le fichier ```main.hex``` :
+6. Depuis la console ```niosv-shell```, régénérez le fichier ```main.hex``` :
 
 > elf2hex soft/app/build/Default/main.elf -b 0x0 -w 32 -e 0x1ffff nios_td3/testbench/mentor/main.hex
 
@@ -375,11 +374,11 @@ Vous allez plutôt utiliser le périphérique ```pio``` pour passer un bit à 1.
 > run 2ms
 
 9. Analysez les signaux
-    1. Combien de temps mets le processeur à démarrer ?
-    2. Repérez à quel moment ```pio_0``` reçoit des données en provenence du processeur. Comparez ces signaux au signaux du TD1.
+    1. Combien de temps met le processeur à démarrer ?
+    2. Repérez à quel moment ```pio_0``` reçoit des données en provenance du processeur. Comparez ces signaux aux signaux du TD1.
     3. Quel composant réalise le décodage d'adresse ?
 
-### Mesurer le temps que prends un printf
+### Mesurer le temps que prend un printf
 
 De manière analogue à la partie précédente, ici vous mesurerez le temps que prend un ```printf```.
 
@@ -440,7 +439,7 @@ for (int i = 2 ; ; i++)
 8. Analysez les signaux
     1. Vérifiez la période du timer.
     2. Retrouvez le registre du compteur. Dans quel sens compte-t-il ?
-    3. Combien de temps s'écoule entre la requette d'interruption et sa prise en compte par le système ?
+    3. Combien de temps s'écoule entre la requête d'interruption et sa prise en compte par le système ?
     4. Est-ce que cette durée est répétable ?
     5. Est-ce que le timer s'arrête de compter pendant que l'interruption est en attente ?
 

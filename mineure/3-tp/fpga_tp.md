@@ -30,7 +30,7 @@ La carte est programmée par le port USB nommé ```USB BLASTER II```. Il se situ
 
 5. Cliquez sur ```Next```
 6. Sur la page suivante, sélectionnez ```Empty project``` puis cliquez sur ```Next```
-7.  La page suivante permet d’ajouter des fichier. Nous n’en avons pas besoin, cliquez sur ```Next```
+7.  La page suivante permet d’ajouter des fichiers. Nous n’en avons pas besoin, cliquez sur ```Next```
 8. La page suivante est importante, elle permet de choisir le FPGA cible.  **Faites attention à ne pas faire d’erreur.** Le FPGA à sélectionner est le suivant :
 ```5CSEBA6U23I7```
 
@@ -38,14 +38,14 @@ Ni ~~5CSEBA6U23I7L~~, ni ~~5CSEBA6U23I7S~~. Cliquez sur ```Next```
 
 ![alt text](figures/wizard2.png)
 
-9. La page suivante ne nous interesse pas non plus, cliquez sur ```Next```
+9. La page suivante ne nous intéresse pas non plus, cliquez sur ```Next```
 10. La dernière page est un récapitulatif, cliquez sur ```Finish```
 
 ### Création d'un fichier VHDL
 
 1. Créez un nouveau fichier
 > File > New
-2. Une fenêtre s'ouvre, sélectionez
+2. Une fenêtre s'ouvre, sélectionnez
 > VHDL File
 
 ![alt text](figures/new_file.png)
@@ -80,7 +80,7 @@ end architecture rtl;
 
 > ```pushl``` est sur la broche ```PIN_AH27```
 
-Quartus ne peut pas connaitre ces informations, il faut donc lui préciser.
+Quartus ne peut pas connaître ces informations, il faut donc les lui préciser.
 1. Avant toute chose, il faut _synthétiser_ le projet
 
 > Double-cliquez sur ```Analysis & Synthesis```
@@ -105,7 +105,7 @@ Quartus ne peut pas connaitre ces informations, il faut donc lui préciser.
 
 **Note :** Il y a quelques _warnings_. On ne s'en occupe pas pour l'instant.
 
-2. Lancer l’outil de programmation du FPGA
+2. Lancez l’outil de programmation du FPGA
 
 > Tools > Programmer
 
@@ -113,7 +113,7 @@ Quartus ne peut pas connaitre ces informations, il faut donc lui préciser.
 
 > Cliquez sur ```Auto Detect```
 
-4. Deux fenêtres pop-up apparaissent successivements, acceptez les paramètres
+4. Deux fenêtres pop-up apparaissent successivement, acceptez les paramètres
 par défaut
 
 5. Sélectionnez la puce notée ```5CSEBA6```
@@ -130,13 +130,13 @@ par défaut
 
 ![alt text](figures/programmer2.png)
 
-9. Programmez la carte
+8. Programmez la carte
 
 > Cliquez sur ```Start```
 
 9. Ça fonctionne ?
 
-10. Le comportement est inversé! La LED est allumée par défaut et s'éteind lorsque l'on appuie sur l'encodeur. On voulait l'inverse. Modifiez le VHDL, compilez, programmez.
+10. Le comportement est inversé ! La LED est allumée par défaut et s'éteint lorsque l'on appuie sur l'encodeur. On voulait l'inverse. Modifiez le VHDL, compilez, programmez.
 
 ### Faire clignoter une LED
 
@@ -177,7 +177,7 @@ end architecture rtl;
 ```
 
 3. Tracez le schéma correspondant à ce code VHDL
-4. Comparez avec le schéma proposé par quartus :
+4. Comparez avec le schéma proposé par Quartus :
 
 > Dans la zone de compilation, ouvrir Compile Design > Analysis & Synthesis > Netlist Viewers puis lancer ```RTL Viewer```
 
@@ -220,20 +220,20 @@ Vous noterez également l’utilisation d’un signal de reset : ```i_rst_n```.
 
 9. C’est important d’avoir un signal de ```reset```, utilisez-le pour chacun de vos registres
 10. Vous utiliserez le bouton poussoir nommé ```KEY0``` (```AH17``` sur le FPGA).
-11. Que sigifie ```_n``` dans ```i_rst_n``` ? Pourquoi ?
+11. Que signifie ```_n``` dans ```i_rst_n``` ? Pourquoi ?
 
 ### Chenillard !
 Eh oui, vous vous en doutiez, ça devait arriver à un moment ou à un autre. Vous plongez maintenant dans le grand bain, vous allez devoir concevoir votre propre composant. Sans aide, sans guidage. À vous de jouer :
 
 > Concevez un chenillard
 
-Et montrez le résultat (et le code!) à votre encadrant.
+Et montrez le résultat (et le code !) à votre encadrant.
 
 ## Petit projet : Écran magique
 
 Si vous êtes plus jeune que M. Tauvel, vous ne savez peut-être pas ce qu'est un écran magique, aussi appelé télécran.
 C'est pas grave, vous trouverez toutes les informations ici : [https://fr.wikipedia.org/wiki/Écran_magique](https://fr.wikipedia.org/wiki/Écran_magique).
-En gros, c'est comme un ipad, mais dans les années 60.
+En gros, c'est comme un iPad, mais dans les années 60.
 
 Ce petit projet en 3 séances vous propose de concevoir une version numérique du télécran, en utilisant la sortie HDMI de la carte DE10-Nano. Le _stylet_ numérique sera toujours déplacé par deux boutons, les deux encodeurs de la carte mezzanine.
 
@@ -253,10 +253,10 @@ L'objectif est d'incrémenter la valeur d'un registre lorsque l'on tourne l'enco
 
 Un encodeur renvoie deux signaux A et B en quadrature.
 
-* Il y a deux conditions possible pour incrémenter le registre :
+* Il y a deux conditions possibles pour incrémenter le registre :
     1. Front montant sur A et B à l'état bas
     2. Front descendant sur A et B à l'état haut
-* Il y a deux conditions possible pour décrémenter le registre :
+* Il y a deux conditions possibles pour décrémenter le registre :
     1. Front montant sur B et A à l'état bas
     2. Front descendant sur B et A à l'état haut
 
@@ -269,9 +269,9 @@ Vous aurez besoin d'une structure de ce type pour détecter les fronts montants 
 
 > Vous aurez besoin de faire évoluer cette structure, notamment en prenant en compte la voie B, pour prendre en compte les deux sens de rotation
 
-3. Implémenter la solution en VHDL.
-4. Simuler cette solution.
-5. Tester sur la carte.
+3. Implémentez la solution en VHDL.
+4. Simulez cette solution.
+5. Testez sur la carte.
 6. Montrez à l'enseignant.
 
 ### Comment visualiser la sortie HDMI ?
@@ -281,9 +281,9 @@ Les salles de TP sont équipées d'adaptateurs HDMI vers USB.
 
 ![alt text](figures/adapter.png)
 
-1. Branchez le cable HDMI à votre carte et à l'adaptateur. Branchez le port USB à l'ordinateur.
+1. Branchez le câble HDMI à votre carte et à l'adaptateur. Branchez le port USB à l'ordinateur.
 2. Lancez le logiciel VLC.
-3. Ouvrir un nouveau ```capture device```.
+3. Ouvrez un nouveau ```capture device```.
 
 > Media > Open Capture Device
 
@@ -291,7 +291,7 @@ Les salles de TP sont équipées d'adaptateurs HDMI vers USB.
 
 ### Contrôleur HDMI
 
-Cette partie du projet consiste à mettre en oeuvre le contrôleur HDMI conçu en TD.
+Cette partie du projet consiste à mettre en œuvre le contrôleur HDMI conçu en TD.
 
 1. Si ce n'est pas fait, finissez le TD 3. Simulez le composant.
 
@@ -300,7 +300,7 @@ Cette partie du projet consiste à mettre en oeuvre le contrôleur HDMI conçu e
 2. Ajoutez le fichier ```hdmi_controler.vhd``` au projet.
 3. Instanciez le composant ```hdmi_controler``` dans votre fichier top (```telecran.vhd```).
 
-> Utilisez l'horloge et le reset produis par la PLL
+> Utilisez l'horloge et le reset produits par la PLL
 > ```vhdl
 > i_clk => s_clk_27,
 > i_rst_n => s_rst_n,
@@ -321,7 +321,7 @@ Cette partie du projet consiste à mettre en oeuvre le contrôleur HDMI conçu e
 > o_hdmi_tx_d(7 downto 0) <= (others => '0');
 > ```
 
-5. À quels bits correspondent chaque composante couleur ?
+5. À quels bits correspond chaque composante couleur ?
 
 6. Compilez et testez.
 
@@ -330,24 +330,24 @@ Cette partie du projet consiste à mettre en oeuvre le contrôleur HDMI conçu e
 ### Déplacement d'un pixel
 
 Cette étape du projet consiste à afficher un seul et unique pixel qui se déplace en fonction des deux encodeurs.
-L'encodeur gauche déplace le pixel à l'horizontal, l'encodeur gauche déplace le pixel à la verticale.
+L'encodeur gauche déplace le pixel à l'horizontale, l'encodeur droit déplace le pixel à la verticale.
 
 Cette étape devrait être assez simple. Il faut attribuer la valeur _blanche_ (```x"FFFFFF"```) au signal ```o_hdmi_tx_d``` quand les valeurs x et y des encodeurs sont égales à celles des compteurs du contrôleur HDMI. Dans le cas contraire, vous pourrez attribuer la valeur _noire_ (```x"000000"```).
 
 1. Modifiez le fichier ```telecran.vhd``` pour prendre en compte cette modification.
-2. Testez (il ne devrait rien avoir à simuler ici).
+2. Testez (il ne devrait rien y avoir à simuler ici).
 3. Montrez à votre enseignant.
 
 ### Mémorisation
 
-Cette partie est un peu plus complexe. On veut mémoiriser les pixels parcourus pour afficher le dessin, comme sur un véritable écran magique.
+Cette partie est un peu plus complexe. On veut mémoriser les pixels parcourus pour afficher le dessin, comme sur un véritable écran magique.
 Il faudra utiliser un _framebuffer_ pour stocker les pixels déjà allumés. Le code d'une mémoire est fourni dans le fichier ```dpram.vhd```. Il s'agit d'une mémoire RAM _dual-port_.
 
 1. Expliquez ce qu'est une mémoire _dual-port_.
-2. Proposer un schéma pour mémoiriser les pixels.
+2. Proposez un schéma pour mémoriser les pixels.
 
 > Le port A de la mémoire RAM pourra être utilisé pour l'écriture des pixels en fonction des coordonnées générées par les encodeurs.
-> Le port B quant à lui pourra être utilisé pour la lecture des pixels par le controleur HDMI.
+> Le port B quant à lui pourra être utilisé pour la lecture des pixels par le contrôleur HDMI.
 
 3. Instanciez le composant ```dpram``` dans le fichier ```telecran.vhd``` et effectuez les connexions nécessaires.
 4. Modifiez encore une fois le signal ```o_hdmi_tx_d```.
@@ -357,7 +357,7 @@ Il faudra utiliser un _framebuffer_ pour stocker les pixels déjà allumés. Le 
 ### Effacement
 
 Ici on veut pouvoir effacer l'écran lors de l'appui sur un bouton (par exemple sur l'encodeur gauche).
-C'est plus compliqué qu'il n'y parait : Il faut parcourir toutes les adresses de la RAM pour y écrire un zéro.
+C'est plus compliqué qu'il n'y paraît : il faut parcourir toutes les adresses de la RAM pour y écrire un zéro.
 C'est le dernier exercice, ici vous ne serez plus guidés.
 
 1. Expliquez comment résoudre le problème
